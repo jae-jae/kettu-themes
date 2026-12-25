@@ -1,0 +1,70 @@
+/* 窗口负责模糊桌面，面板只叠一层透光底色，避免整栏重复滤镜。 */
+html[data-theme="light"] [data-kettu-region="workbench"] {
+  --island-glass: rgb(255 254 255 / 36%);
+  --island-glint: rgb(255 255 255 / 18%);
+  --island-dot: #8055cd;
+  background:
+    radial-gradient(ellipse 62% 75% at 90% 85%, rgb(255 235 224 / 52%), transparent),
+    radial-gradient(ellipse 48% 54% at 18% 62%, rgb(255 229 222 / 24%), transparent),
+    linear-gradient(161deg, rgb(29 24 38 / 17%), rgb(63 48 66 / 5%) 60%, transparent);
+}
+html[data-theme="dark"] [data-kettu-region="workbench"] {
+  --island-glass: rgb(68 68 76 / 37%);
+  --island-glint: rgb(255 255 255 / 5%);
+  --island-dot: #b69aff;
+  background:
+    radial-gradient(ellipse 60% 80% at 90% 85%, rgb(106 84 91 / 13%), transparent),
+    linear-gradient(160deg, rgb(5 4 11 / 54%), rgb(7 7 13 / 29%));
+}
+
+/* 侧栏与标题栏共享同一容器。把底板放到内容后方，保留拖动和缩放热区。 */
+@media (min-width: 760px) {
+  /* 0.1.103 的窗口外边距独立于分栏间距。 */
+  [data-kettu-region="workbench"] :has(> [data-kettu-region="sidebar"]) {
+    --frame-gap: var(--sheet-gap);
+  }
+  html [data-kettu-region="app"] [data-kettu-region="workbench"] :not([data-peek], [data-sidebar-style="activity"]) > [data-kettu-region="sidebar"] {
+    isolation: isolate;
+    background: transparent;
+    padding-top: 4px;
+    padding-inline: calc(var(--sheet-gap) + 7px);
+    padding-bottom: calc(var(--sheet-gap) + 7px);
+  }
+  [data-kettu-region="workbench"] :not([data-peek], [data-sidebar-style="activity"]) > [data-kettu-region="sidebar"]::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+    inset: var(--title-row, 44px) var(--sheet-gap) var(--sheet-gap);
+    border-radius: var(--radius-card);
+    border: var(--border-width) solid var(--border-subtle);
+  }
+}
+
+[data-kettu-region="workbench"] [data-kettu-region="sidebar"]::after,
+[data-kettu-region="workbench"] [data-kettu-region="sheet"]::after,
+[data-kettu-region="workbench"] [data-kettu-region="side-panel"]::after {
+  background: var(--island-glass);
+  box-shadow: inset 0 1px 0 var(--island-glint);
+}
+
+[data-kettu-slot="message-agent"] :is(ul, ol) > li::marker {
+  color: var(--island-dot, var(--attention));
+}
+[data-kettu-slot="sidebar-item"][aria-current="page"] {
+  font-weight: 550;
+}
+[data-kettu-slot="sidebar-item"] {
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+[data-kettu-region="composer"] [data-kettu-slot="composer-send"] {
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-kettu-region="workbench"] {
+    --island-glass: var(--bg-app) !important;
+    --composer-bg: var(--bg-surface);
+    --composer-tray-bg: var(--bg-subtle);
+  }
+}
