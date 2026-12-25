@@ -41,9 +41,54 @@ html[data-theme="dark"] [data-kettu-region="workbench"] {
   }
 }
 
+/* 0.1.108 的 Bot 共用一张底板。只拆分并排的栏，浮窗和最大化视图沿用原生背景。 */
+[data-kettu-region="bot"].kbw-chat-sheet:has(> .kbp-one) {
+  border: 0;
+}
+[data-kettu-region="bot"].kbw-chat-sheet:has(> .kbp-one)::after {
+  content: none;
+}
+[data-kettu-region="bot"] > .kbp-one {
+  column-gap: var(--sheet-gap);
+}
+[data-kettu-region="bot"] .kbp-chat {
+  position: relative;
+}
+[data-kettu-region="bot"] :is(.kbp-chat, .kbp-slot__inner, .kbp-browser:not(.kbp-browser--overlay, .kbp-browser--maximized)) {
+  isolation: isolate;
+}
+[data-kettu-region="bot"] :is(.kbp-chat, .kbp-slot__inner, .kbp-browser:not(.kbp-browser--overlay, .kbp-browser--maximized))::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: var(--sheet-head) 0 0;
+  border: var(--border-width) solid var(--sheet-line);
+  border-radius: var(--radius-card);
+}
+[data-kettu-region="bot"] :is(.kbp-slot .kbp-side, .kbp-browser:not(.kbp-browser--overlay, .kbp-browser--maximized))::before {
+  content: none;
+}
+/* 拖动手柄在分栏左边缘，移到间隙中线，保留原有热区宽度。 */
+[data-kettu-region="bot"] .kbp-divider-handle {
+  left: calc(-4px - var(--sheet-gap) / 2);
+}
+[data-kettu-region="bot"] .kbp-slot .kbp-main-area {
+  margin-inline-end: var(--border-width);
+  margin-bottom: var(--border-width);
+  border-radius: var(--sheet-inside-radius);
+  overflow: clip;
+}
+/* 滚动后保留吸顶标签栏的实色遮挡，避免列表文字透出。 */
+[data-kettu-region="bot"] .kbp-slot .kbp-mini:not([data-shown]) + .kbp-main-area .kbp-seg,
+[data-kettu-region="bot"] .kbp-slot .kbp-foot-v {
+  background: transparent;
+}
+
 [data-kettu-region="workbench"] [data-kettu-region="sidebar"]::after,
 [data-kettu-region="workbench"] [data-kettu-region="sheet"]::after,
-[data-kettu-region="workbench"] [data-kettu-region="side-panel"]::after {
+[data-kettu-region="workbench"] [data-kettu-region="side-panel"]::after,
+[data-kettu-region="bot"] :is(.kbp-chat, .kbp-slot__inner, .kbp-browser:not(.kbp-browser--overlay, .kbp-browser--maximized))::after {
   background: var(--island-glass);
   box-shadow: inset 0 1px 0 var(--island-glint);
 }
