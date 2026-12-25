@@ -61,6 +61,11 @@ html[data-theme="dark"] [data-kettu-region="workbench"] {
   border-radius: 50%;
 }
 
+/* Kettu 0.1.108 的权限菜单和输入框共用 composer-bg。只遮住弹层下方的文字。 */
+[data-kettu-region="composer"] .ui-ccc__menu-panel {
+  background-color: var(--bg-surface);
+}
+
 @media (prefers-reduced-transparency: reduce) {
   [data-kettu-region="workbench"] {
     --island-glass: var(--bg-app) !important;

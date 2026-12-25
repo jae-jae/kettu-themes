@@ -1,7 +1,7 @@
 {
   "kettuTheme": 2,
   "name": "Zeron Islands",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "雾岛 · 原生磨砂窗口，独立圆角分栏，石墨字色与紫罗兰高光。支持浅色和深色。",
   "window": { "material": "sidebar", "opacity": 0.46 },
   "tokens": {
@@ -36,7 +36,7 @@
       "bg-code-inline": "rgb(35 29 48 / 6%)",
       "bg-hover": "rgb(23 20 32 / 5%)",
       "bg-selected": "rgb(23 20 32 / 9%)",
-      "bg-raised": "rgb(255 255 255 / 52%)",
+      "bg-raised": "#f2f1f3",
       "text-primary": "#1e1e21",
       "text-secondary": "#45454c",
       "text-tertiary": "#515158",

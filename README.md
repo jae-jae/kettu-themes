@@ -4,7 +4,7 @@
 
 ## Zeron Islands · 雾岛
 
-[下载主题包 v1.0.0](https://github.com/jae-jae/kettu-themes/releases/download/zeron-islands-v1.0.0/Zeron-Islands-1.0.0.zip) · [版本说明](https://github.com/jae-jae/kettu-themes/releases/tag/zeron-islands-v1.0.0) · [查看主题文件](./zeron-islands/) · [安装方法](#安装方法)
+[下载主题包 v1.0.1](https://github.com/jae-jae/kettu-themes/releases/download/zeron-islands-v1.0.1/Zeron-Islands-1.0.1.zip) · [版本说明](https://github.com/jae-jae/kettu-themes/releases/tag/zeron-islands-v1.0.1) · [查看主题文件](./zeron-islands/) · [安装方法](#安装方法)
 
 灵感来自 [Zeron](https://zeron.sh/) 的磨砂窗口和岛屿式分栏。项目列表、会话和右侧面板各自落在一张圆角卡片上，卡片之间留出 5 px 空隙。输入框用更亮的一层底色，紫色用来标记链接、焦点和运行状态。
 
