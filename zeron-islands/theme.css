@@ -111,7 +111,27 @@ html[data-theme="dark"] [data-kettu-region="workbench"] {
   background-color: var(--bg-surface);
 }
 
+/* Kettu 0.1.109 的市场筛选栏只在吸顶时需要遮住下方卡片。 */
+[data-kettu-region="marketplace"] .mkt-filters {
+  background: transparent;
+}
+[data-kettu-region="marketplace"] .mkt-filters::after {
+  content: none;
+}
+[data-kettu-region="marketplace"] .mkt-filters[data-stuck] {
+  margin-inline: -12px;
+  padding-inline: 12px;
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  background: color-mix(in srgb, var(--bg-app) 90%, transparent);
+  backdrop-filter: blur(var(--blur-surface));
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+
 @media (prefers-reduced-transparency: reduce) {
+  [data-kettu-region="marketplace"] .mkt-filters[data-stuck] {
+    background: var(--bg-app);
+    backdrop-filter: none;
+  }
   [data-kettu-region="workbench"] {
     --island-glass: var(--bg-app) !important;
     --composer-bg: var(--bg-surface);

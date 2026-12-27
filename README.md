@@ -4,7 +4,7 @@
 
 ## Zeron Islands · 雾岛
 
-[下载主题包 v1.0.2](https://github.com/jae-jae/kettu-themes/releases/download/zeron-islands-v1.0.2/Zeron-Islands-1.0.2.zip) · [版本说明](https://github.com/jae-jae/kettu-themes/releases/tag/zeron-islands-v1.0.2) · [查看主题文件](./zeron-islands/) · [安装方法](#安装方法)
+[下载主题包 v1.0.3](https://github.com/jae-jae/kettu-themes/releases/download/zeron-islands-v1.0.3/Zeron-Islands-1.0.3.zip) · [版本说明](https://github.com/jae-jae/kettu-themes/releases/tag/zeron-islands-v1.0.3) · [查看主题文件](./zeron-islands/) · [安装方法](#安装方法)
 
 灵感来自 [Zeron](https://zeron.sh/) 的磨砂窗口和岛屿式分栏。项目列表、会话和右侧面板各自落在一张圆角卡片上，卡片之间留出 5 px 空隙。输入框用更亮的一层底色，紫色用来标记链接、焦点和运行状态。
 
@@ -43,5 +43,6 @@
 
 - [theme.json](./zeron-islands/theme.json) 定义日间与夜间配色、窗口材质、面板圆角和间距。
 - [theme.css](./zeron-islands/theme.css) 负责磨砂层、侧栏底板、分栏对齐和选中状态。
+- [assets/](./zeron-islands/assets/) 包含市场列表使用的浅色和深色封面，由 `theme.json` 中的 `previews` 指定。
 
-主题采用 Kettu 主题格式 v2，已在 macOS 的 Kettu 0.1.103 上测试。修改时请保留两个文件的相对位置。更多设置见 [Kettu 主题文档](https://www.kettu.sh/docs/themes/)。
+主题采用 Kettu 主题格式 v2，已在 macOS 的 Kettu 0.1.109 上验证市场筛选栏样式。手动安装或打包时，请保留 `theme.json`、`theme.css` 和 `assets/` 的相对位置。更多设置见 [Kettu 主题文档](https://www.kettu.sh/docs/themes/)。
