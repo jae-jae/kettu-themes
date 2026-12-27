@@ -1,7 +1,13 @@
 {
   "kettuTheme": 2,
   "name": "Zeron Islands",
-  "version": "1.0.3",
+  "locales": {
+    "zh-CN": { "name": "雾岛 · Zeron Islands" }
+  },
+  "version": "1.0.4",
+  "icons": {
+    "app": "assets/app-icon.png"
+  },
   "previews": {
     "light": "assets/preview-light.webp",
     "dark": "assets/preview-dark.webp"

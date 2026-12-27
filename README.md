@@ -2,9 +2,11 @@
 
 为 [Kettu](https://www.kettu.sh/) 桌面端制作的主题合集。每款主题都有独立的文件夹，可以单独安装。
 
-## Zeron Islands · 雾岛
+## 雾岛 · Zeron Islands
 
-[下载主题包 v1.0.3](https://github.com/jae-jae/kettu-themes/releases/download/zeron-islands-v1.0.3/Zeron-Islands-1.0.3.zip) · [版本说明](https://github.com/jae-jae/kettu-themes/releases/tag/zeron-islands-v1.0.3) · [查看主题文件](./zeron-islands/) · [安装方法](#安装方法)
+[Kettu 主题商店](https://www.kettu.sh/zh-CN/marketplace/@jaeger/zeron-islands) · [下载主题包 v1.0.4](https://github.com/jae-jae/kettu-themes/releases/download/zeron-islands-v1.0.4/Zeron-Islands-1.0.4.zip) · [版本说明](https://github.com/jae-jae/kettu-themes/releases/tag/zeron-islands-v1.0.4) · [查看主题文件](./zeron-islands/) · [安装方法](#安装方法)
+
+<img align="right" src="./zeron-islands/assets/app-icon.png" width="96" height="96" alt="雾岛 · 月影应用图标">
 
 灵感来自 [Zeron](https://zeron.sh/) 的磨砂窗口和岛屿式分栏。项目列表、会话和右侧面板各自落在一张圆角卡片上，卡片之间留出 5 px 空隙。输入框用更亮的一层底色，紫色用来标记链接、焦点和运行状态。
 
@@ -35,12 +37,13 @@
 
 1. 下载上方的主题 ZIP 文件，或从仓库中取出完整的 `zeron-islands` 文件夹。
 2. 打开 Kettu，在「市场 → 添加 → 文件夹或文件」中选择 ZIP 或主题文件夹，按提示安装。
-3. 在「设置 → 外观」中选择 **Zeron Islands**，颜色模式可选「跟随系统」「浅色」或「深色」。
+3. 在「设置 → 外观」中选择 **雾岛 · Zeron Islands**（英文界面为 **Zeron Islands**），颜色模式可选「跟随系统」「浅色」或「深色」。
 
 想恢复默认外观时，在同一处切回 **Kettu** 即可。
 
 ### 自定义
 
+- [月影应用图标](./zeron-islands/assets/app-icon.png) 是为雾岛设计的 512 × 512 透明 PNG。要在 macOS 的 Dock 中使用它，请在 Kettu 的主题详情页允许使用主题提供的应用图标。此选项默认关闭，菜单栏图标保持不变。
 - [theme.json](./zeron-islands/theme.json) 定义日间与夜间配色、窗口材质、面板圆角和间距。
 - [theme.css](./zeron-islands/theme.css) 负责磨砂层、侧栏底板、分栏对齐和选中状态。
 - [assets/](./zeron-islands/assets/) 包含市场列表使用的浅色和深色封面，由 `theme.json` 中的 `previews` 指定。
