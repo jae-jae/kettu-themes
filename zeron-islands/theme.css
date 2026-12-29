@@ -1,6 +1,6 @@
-/* 窗口负责模糊桌面，面板只叠一层透光底色，避免整栏重复滤镜。 */
+/* 岛屿的底色和高光由明暗模式决定，模糊只作用于透光窗口中的卡片底板。 */
 html[data-theme="light"] [data-kettu-region="workbench"] {
-  --island-glass: rgb(255 254 255 / 36%);
+  --island-glass: rgb(238 237 235 / 60%);
   --island-glint: rgb(255 255 255 / 18%);
   --island-dot: #8055cd;
   background:
@@ -9,12 +9,23 @@ html[data-theme="light"] [data-kettu-region="workbench"] {
     linear-gradient(161deg, rgb(29 24 38 / 17%), rgb(63 48 66 / 5%) 60%, transparent);
 }
 html[data-theme="dark"] [data-kettu-region="workbench"] {
-  --island-glass: rgb(68 68 76 / 37%);
+  --island-glass: rgb(68 68 76 / 60%);
   --island-glint: rgb(255 255 255 / 5%);
   --island-dot: #b69aff;
   background:
     radial-gradient(ellipse 60% 80% at 90% 85%, rgb(106 84 91 / 13%), transparent),
     linear-gradient(160deg, rgb(5 4 11 / 54%), rgb(7 7 13 / 29%));
+}
+
+/* 原生磨砂窗口直接透出系统材质，不透明窗口保留原有底色和渐变。 */
+@media (prefers-reduced-transparency: no-preference) {
+  html[data-window-translucent] [data-kettu-region="app"] {
+    background-color: transparent;
+  }
+  html[data-window-translucent] [data-kettu-region="workbench"] {
+    --island-filter: blur(20px);
+    background-image: none;
+  }
 }
 
 /* 侧栏与标题栏共享同一容器。把底板放到内容后方，保留拖动和缩放热区。 */
@@ -54,6 +65,18 @@ html[data-theme="dark"] [data-kettu-region="workbench"] {
 [data-kettu-region="bot"] .kbp-chat {
   position: relative;
 }
+/* 多会话栏与正文共用卡片底色，选中和悬停仍由标签自身绘制。 */
+[data-kettu-region="bot"] .kbw-chats {
+  background: transparent;
+}
+@media (prefers-reduced-transparency: no-preference) {
+  /* 沿用 Kettu 的滚动动画，用渐变模糊替代标签栏下方的灰色遮罩。 */
+  [data-kettu-region="bot"] .kbp-chat:has(.kbw-chats) .ks-thread.scroll-fade-y-overlay::before {
+    background: transparent;
+    backdrop-filter: blur(3px);
+    mask-image: linear-gradient(to bottom, black, transparent 40%);
+  }
+}
 [data-kettu-region="bot"] :is(.kbp-chat, .kbp-slot__inner, .kbp-browser:not(.kbp-browser--overlay, .kbp-browser--maximized)) {
   isolation: isolate;
 }
@@ -90,6 +113,7 @@ html[data-theme="dark"] [data-kettu-region="workbench"] {
 [data-kettu-region="workbench"] [data-kettu-region="side-panel"]::after,
 [data-kettu-region="bot"] :is(.kbp-chat, .kbp-slot__inner, .kbp-browser:not(.kbp-browser--overlay, .kbp-browser--maximized))::after {
   background: var(--island-glass);
+  backdrop-filter: var(--island-filter, none);
   box-shadow: inset 0 1px 0 var(--island-glint);
 }
 
